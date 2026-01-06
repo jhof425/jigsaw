@@ -1,0 +1,236 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <meta name="theme-color" content="#6366f1">
+    <meta name="description" content="나만의 사진으로 직소 퍼즐 게임을 즐겨보세요!">
+    
+    <title>직소 퍼즐 - 사진으로 만드는 퍼즐 게임</title>
+    
+    <link rel="manifest" href="manifest.json">
+    <link rel="icon" type="image/png" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🧩</text></svg>">
+    
+    <link rel="stylesheet" href="styles.css">
+    <script src="adsense-config.js"></script>
+</head>
+<body>
+    <!-- 메인 화면 -->
+    <div id="mainScreen" class="screen active">
+        <div class="container">
+            <div class="header">
+                <h1 class="logo">
+                    <span class="logo-icon">🧩</span>
+                    직소 퍼즐
+                </h1>
+                <p class="subtitle">나만의 사진으로 퍼즐 게임 즐기기</p>
+            </div>
+
+            <div class="upload-section">
+                <input type="file" id="imageInput" accept="image/*" hidden>
+                <button class="btn-upload" onclick="selectImage()">
+                    <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                        <rect x="3" y="3" width="18" height="18" rx="2" ry="2"/>
+                        <circle cx="8.5" cy="8.5" r="1.5"/>
+                        <polyline points="21 15 16 10 5 21"/>
+                    </svg>
+                    사진 선택하기
+                </button>
+            </div>
+
+            <div class="stats-grid">
+                <div class="stat-card">
+                    <div class="stat-icon">🎮</div>
+                    <div class="stat-value" id="totalGames">0</div>
+                    <div class="stat-label">플레이 횟수</div>
+                </div>
+                <div class="stat-card">
+                    <div class="stat-icon">⏱️</div>
+                    <div class="stat-value" id="bestTime">--:--</div>
+                    <div class="stat-label">최고 기록</div>
+                </div>
+                <div class="stat-card">
+                    <div class="stat-icon">🏆</div>
+                    <div class="stat-value" id="totalScore">0</div>
+                    <div class="stat-label">총 점수</div>
+                </div>
+            </div>
+        </div>
+
+        <!-- 광고 배너 영역 -->
+        <div class="ad-banner" id="mainAdBanner">
+            <div class="ad-placeholder">광고 영역</div>
+        </div>
+    </div>
+
+    <!-- 난이도 선택 화면 -->
+    <div id="difficultyScreen" class="screen">
+        <div class="container">
+            <div class="screen-header">
+                <button class="btn-back" onclick="showScreen('mainScreen')">
+                    <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                        <polyline points="15 18 9 12 15 6"/>
+                    </svg>
+                </button>
+                <h2>난이도 선택</h2>
+            </div>
+
+            <div class="image-preview">
+                <img id="selectedImage" src="" alt="선택된 이미지">
+            </div>
+
+            <div class="mode-selector">
+                <button class="mode-btn active" data-mode="free" onclick="selectMode('free')">
+                    <span class="mode-icon">🎯</span>
+                    <span class="mode-name">자유 모드</span>
+                    <span class="mode-desc">시간 제한 없음</span>
+                </button>
+                <button class="mode-btn" data-mode="timeattack" onclick="selectMode('timeattack')">
+                    <span class="mode-icon">⚡</span>
+                    <span class="mode-name">타임어택</span>
+                    <span class="mode-desc">제한 시간 도전</span>
+                </button>
+            </div>
+
+            <div class="difficulty-grid">
+                <button class="difficulty-card" onclick="startGame(9, 120)">
+                    <div class="difficulty-header">
+                        <span class="difficulty-icon">😊</span>
+                        <span class="difficulty-badge easy">쉬움</span>
+                    </div>
+                    <div class="difficulty-info">
+                        <div class="pieces-count">3×3 (9조각)</div>
+                        <div class="time-limit" data-time="120">⏱️ 2분</div>
+                    </div>
+                </button>
+
+                <button class="difficulty-card" onclick="startGame(16, 300)">
+                    <div class="difficulty-header">
+                        <span class="difficulty-icon">🙂</span>
+                        <span class="difficulty-badge medium">보통</span>
+                    </div>
+                    <div class="difficulty-info">
+                        <div class="pieces-count">4×4 (16조각)</div>
+                        <div class="time-limit" data-time="300">⏱️ 5분</div>
+                    </div>
+                </button>
+
+                <button class="difficulty-card" onclick="startGame(25, 480)">
+                    <div class="difficulty-header">
+                        <span class="difficulty-icon">😎</span>
+                        <span class="difficulty-badge hard">어려움</span>
+                    </div>
+                    <div class="difficulty-info">
+                        <div class="pieces-count">5×5 (25조각)</div>
+                        <div class="time-limit" data-time="480">⏱️ 8분</div>
+                    </div>
+                </button>
+
+                <button class="difficulty-card" onclick="startGame(36, 600)">
+                    <div class="difficulty-header">
+                        <span class="difficulty-icon">🔥</span>
+                        <span class="difficulty-badge expert">전문가</span>
+                    </div>
+                    <div class="difficulty-info">
+                        <div class="pieces-count">6×6 (36조각)</div>
+                        <div class="time-limit" data-time="600">⏱️ 10분</div>
+                    </div>
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <!-- 게임 화면 -->
+    <div id="gameScreen" class="screen">
+        <div class="game-header">
+            <button class="btn-icon" onclick="pauseGame()">
+                <svg width="24" height="24" viewBox="0 0 24 24" fill="currentColor">
+                    <rect x="6" y="4" width="4" height="16"/>
+                    <rect x="14" y="4" width="4" height="16"/>
+                </svg>
+            </button>
+            
+            <div class="game-stats">
+                <div class="stat-item">
+                    <span class="stat-icon">⏱️</span>
+                    <span id="timer" class="timer">00:00</span>
+                </div>
+                <div class="stat-item">
+                    <span class="stat-icon">💎</span>
+                    <span id="score">0</span>
+                </div>
+                <div class="stat-item">
+                    <span class="stat-icon">💡</span>
+                    <span id="hints">3</span>
+                </div>
+            </div>
+
+            <button class="btn-icon" onclick="showHint()">
+                <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                    <circle cx="12" cy="12" r="10"/>
+                    <path d="M9.09 9a3 3 0 0 1 5.83 1c0 2-3 3-3 3"/>
+                    <line x1="12" y1="17" x2="12.01" y2="17"/>
+                </svg>
+            </button>
+        </div>
+
+        <div class="game-container">
+            <div class="puzzle-board" id="puzzleBoard"></div>
+            <div class="pieces-container" id="piecesContainer"></div>
+        </div>
+
+        <!-- 게임 중 광고 배너 -->
+        <div class="ad-banner small" id="gameAdBanner">
+            <div class="ad-placeholder">광고</div>
+        </div>
+    </div>
+
+    <!-- 완성 모달 -->
+    <div id="completeModal" class="modal">
+        <div class="modal-content">
+            <div class="modal-icon">🎉</div>
+            <h2>퍼즐 완성!</h2>
+            <div class="complete-stats">
+                <div class="complete-stat">
+                    <span class="label">완료 시간</span>
+                    <span class="value" id="finalTime">00:00</span>
+                </div>
+                <div class="complete-stat">
+                    <span class="label">획득 점수</span>
+                    <span class="value" id="finalScore">0</span>
+                </div>
+                <div class="complete-stat">
+                    <span class="label">등급</span>
+                    <span class="value" id="medal">🥇</span>
+                </div>
+            </div>
+            <div class="modal-actions">
+                <button class="btn-primary" onclick="showRewardedAd()">
+                    <svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor">
+                        <path d="M12 2L15.09 8.26L22 9.27L17 14.14L18.18 21.02L12 17.77L5.82 21.02L7 14.14L2 9.27L8.91 8.26L12 2Z"/>
+                    </svg>
+                    광고 보고 점수 2배
+                </button>
+                <button class="btn-secondary" onclick="nextPuzzle()">다음 퍼즐</button>
+                <button class="btn-secondary" onclick="showScreen('mainScreen')">메인으로</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- 일시정지 모달 -->
+    <div id="pauseModal" class="modal">
+        <div class="modal-content">
+            <div class="modal-icon">⏸️</div>
+            <h2>일시정지</h2>
+            <div class="modal-actions">
+                <button class="btn-primary" onclick="resumeGame()">계속하기</button>
+                <button class="btn-secondary" onclick="restartGame()">다시 시작</button>
+                <button class="btn-secondary" onclick="quitGame()">나가기</button>
+            </div>
+        </div>
+    </div>
+
+    <script src="app.js"></script>
+</body>
+</html>
+
